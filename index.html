@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉLIA — стоматологическая клиника в Москве</title>
+<meta name="theme-color" content="#262319">
+<meta name="description" content="ÉLIA — эстетическая стоматология в Хамовниках. Лечение зубов, ортодонтия, виниры и имплантация. Демонстрационный сайт.">
+<link rel="icon" href="symbol.svg">
+<link rel="preload" href="studio.webp" as="image">
+<link rel="preload" href="serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="team.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="studio.css">
+<script src="team.js" defer></script>
+<script src="app.js" defer></script>
+<script src="booking.js" defer></script>
+<script src="three.min.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="emblem" viewBox="0 0 64 64">
+<g stroke="currentColor" fill="none" stroke-width="1.55"><path d="M32 3C10 22 15 39 32 60 49 39 54 22 32 3ZM32 60C14 47 4 36 4 14c20 5 27 19 28 46Zm0 0c18-13 28-24 28-46-20 5-27 19-28 46Z"/><path d="M32 59V19"/></g></symbol>
+<symbol id="ne" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+<symbol id="arr" viewBox="0 0 28 24"><path d="M1 12h25M17 3l9 9-9 9"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
+<symbol id="chev" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.85l14 8a1 1 0 0 1 0 1.7l-14 8A1 1 0 0 1 6 20Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="telephone" viewBox="0 0 24 24"><path d="M6 2c-5 1-4 8 2 14 6 6 13 7 14 2l-4-4c-2-1-3 2-5 1l-4-4c-1-2 2-3 1-5Z"/></symbol>
+<symbol id="loc" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 22c3-4 8-7 8-12a8 8 0 1 0-16 0c0 5 5 8 8 12Z"/></symbol>
+</svg>
+<header id="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Élia Dental Clinic — главная"><svg><use href="#emblem"/></svg><span>ÉLIA<small>DENTAL CLINIC</small></span></a>
+    <nav id="nav" aria-label="Навигация">
+      <div class="drop"><button id="s-menu" aria-expanded="false" aria-controls="s-list">Услуги <svg class="ic"><use href="#chev"/></svg></button><div id="s-list" hidden></div></div>
+      <button data-prices>Цены</button><a href="#lab">3D-студия</a><a href="#about">О клинике</a><a href="#doctors">Врачи</a><a href="#contacts">Контакты</a>
+      <a class="mob-call" href="tel:+74950000000">+7 (495) 000-00-00</a>
+    </nav>
+    <div class="call"><a href="tel:+74950000000" aria-label="Телефон клиники"><svg class="ic"><use href="#telephone"/></svg><span>+7 (495) 000-00-00</span></a>
+      <button class="pill top-cta" data-book>Записаться <svg class="ic"><use href="#ne"/></svg></button>
+      <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main>
+<section id="home" class="hero" aria-label="Стоматологическая клиника Élia">
+  <div class="stage">
+    <picture><source media="(max-width:720px)" srcset="vertical.webp"><img class="current" src="studio.webp" width="1672" height="941" alt="Кабинет у арочного окна, освещённый солнцем" fetchpriority="high"></picture>
+    <img src="space4.webp" alt="Микроскоп в кабинете">
+    <img src="space2.webp" alt="Гостиная Élia">
+  </div>
+  <div class="wrap cover">
+    <div class="cover-copy">
+      <div class="kicker"><i></i> Стоматология в Москве</div>
+      <div aria-live="polite" id="caption">
+        <h1>Эстетика<br><em>вашей улыбки</em></h1>
+        <p>Лечение, имплантация и эстетическая стоматология<br class="desk"> в камерной клинике в Хамовниках.</p>
+      </div>
+      <button class="pill ivory" id="hero-action" data-book>Записаться на приём <svg class="ic"><use href="#ne"/></svg></button>
+      <button class="estimate-link" data-estimate>Рассчитать стоимость</button>
+    </div>
+    <div class="cover-foot">
+      <div class="pagination">
+        <button class="round back" aria-label="Предыдущий слайд"><svg class="ic"><use href="#arr"/></svg></button>
+        <button class="round" aria-label="Следующий слайд"><svg class="ic"><use href="#arr"/></svg></button>
+        <div class="counter"><span>01</span><div><i></i></div>03</div>
+      </div>
+      <a class="scroll-link" href="#services" aria-label="Листать к услугам"><svg class="ic"><use href="#arr"/></svg>Листайте вниз</a>
+      <button class="tour-open" data-tour><span class="tour-copy">Тур 360°</span><span class="round"><svg class="ic"><use href="#play"/></svg></span></button>
+    </div>
+  </div>
+</section>
+<section id="services" class="section-space">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Наши <em>услуги</em></h2>
+      <div class="service-nav"><button class="text-btn" data-prices>Все цены <svg class="ic"><use href="#ne"/></svg></button>
+      <button class="round back" aria-label="Назад по услугам"><svg class="ic"><use href="#arr"/></svg></button>
+      <button class="round" aria-label="Вперёд по услугам"><svg class="ic"><use href="#arr"/></svg></button></div>
+    </div>
+  </div>
+  <div class="ribbon"></div>
+  <div class="wrap rail" aria-hidden="true"><div></div></div>
+</section>
+<div class="wrap budget"><div><h3>Стоимость лечения</h3><p>Соберите свой список услуг и посмотрите предварительную сумму.</p></div><button class="pill dark" data-estimate>Рассчитать стоимость <svg class="ic"><use href="#ne"/></svg></button></div>
+<section id="lab">
+ <div class="wrap studio-grid">
+  <div class="lab-head"><div class="kicker"><i></i>3D-студия Élia</div>
+  <div class="lab-tabs"><button>Имплант</button><button>Винир</button><button>Улыбка</button></div></div>
+  <div class="model-view">
+   <canvas id="model" tabindex="0" aria-label="Объёмная модель. Поворачивайте пальцем или стрелками"></canvas>
+   <div class="spin"><button aria-label="Повернуть влево">↶</button><span>Поверните модель</span><button aria-label="Повернуть вправо">↷</button></div>
+  </div>
+  <div class="lab-info"></div>
+ </div>
+</section>
+<section id="about">
+  <div class="wrap clinic-intro">
+    <div class="kicker"><i></i>Подход Élia</div>
+    <h2>Сначала мы <em>слушаем.</em><br>Потом вместе выбираем<br>план лечения.</h2>
+    <p>Что вы хотите изменить, что вас беспокоит и сколько времени есть на лечение? Обсудим это до осмотра. После диагностики врач покажет снимки и объяснит, что стоит сделать сейчас, а с чем можно подождать.</p>
+    <button class="text-btn" data-book>Первая консультация <svg class="ic"><use href="#ne"/></svg></button>
+  </div>
+  <div class="clinic-view"><img src="space1.webp" alt="Ресепшен Élia с дубовыми панелями и оливковым деревом" loading="lazy"><button class="tour-open" data-tour><span class="round"><svg class="ic"><use href="#play"/></svg></span>Тур 360°</button></div>
+</section>
+<section id="doctors" class="wrap"></section>
+<section id="visit">
+  <div class="wrap visit-grid">
+    <div class="visit-sticky">
+      <div class="kicker"><i></i>Первый визит</div>
+      <h2>Как проходит<br><em>консультация</em></h2>
+      <div class="walk-photo">
+        <img src="space2.webp" alt="Гостиная клиники" loading="lazy">
+        <img src="space4.webp" alt="Оптика для осмотра под увеличением" loading="lazy">
+        <img src="space3.webp" alt="Кабинет клиники" loading="lazy">
+      </div>
+    </div>
+    <div class="steps">
+      <article><span>01 / 03</span><h3>Знакомство</h3><p>Расскажите о предыдущем опыте лечения и о том, что важно именно вам. Если вы волнуетесь, заранее договоримся, как дать врачу знак, когда нужна пауза.</p></article>
+      <article><span>02 / 03</span><h3>Диагностика</h3><p>Осмотрим зубы и дёсны, оценим прикус. Если нужны снимки или цифровое сканирование, врач объяснит зачем и согласует с вами стоимость.</p></article>
+      <article><span>03 / 03</span><h3>План лечения</h3><p>Вместе сравним варианты по срокам, стоимости и ожидаемому результату. Вы получите план по этапам, чтобы принять решение в удобное время.</p><button class="pill ivory" data-book>Выбрать время <svg class="ic"><use href="#ne"/></svg></button></article>
+    </div>
+  </div>
+</section>
+<section id="faq" class="wrap section-space">
+  <h2>Частые <em>вопросы</em></h2>
+  <div class="answers"></div>
+</section>
+<section id="contacts">
+  <img src="space5.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Ждём вас <em>в Élia</em></h2>
+    <address>Москва, ул. Остоженка, 19<br>Ежедневно с 10:00 до 18:00</address>
+    <a class="contact-phone" href="tel:+74950000000">+7 (495) 000-00-00</a>
+    <div class="contact-options">
+      <button class="pill ivory" data-book>Записаться на приём <svg class="ic"><use href="#ne"/></svg></button>
+      <a class="text-btn" href="https://yandex.ru/maps/?text=Москва%2C%20Остоженка%2019" target="_blank" rel="noopener">На карте <svg class="ic"><use href="#ne"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="footer-head"><a class="brand" href="#home" aria-label="Élia — главная"><svg><use href="#emblem"/></svg><span>ÉLIA<small>DENTAL CLINIC</small></span></a>
+    <div class="footer-nav"><a href="#services">Услуги</a><button data-prices>Цены</button><a href="#about">Клиника</a><a href="#doctors">Врачи</a><a href="#faq">Вопросы</a></div>
+    <a class="round to-top" href="#home" aria-label="Наверх"><svg class="ic"><use href="#arr"/></svg></a></div>
+  <div class="legal"><span>© Élia Dental Clinic</span><span>Демонстрационный сайт. Клиника, врачи, контакты и цены вымышлены.</span><span>Имеются противопоказания. Необходима консультация специалиста.</span></div>
+</div></footer>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-inner">
+  <button class="round exit" aria-label="Закрыть"><svg class="ic"><use href="#close"/></svg></button>
+  <div id="sheet-content"></div>
+</div></dialog>
+</body></html>

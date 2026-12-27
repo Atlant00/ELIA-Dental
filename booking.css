@@ -1,0 +1,220 @@
+html:has(.visit-dialog[open]) { overflow: hidden; }
+.visit-dialog {
+  --v-ink: #252c20;
+  --v-paper: #f8f6f0;
+  --v-line: #252c2033;
+  --v-soft: #64695d;
+  --v-hover: #ecece0;
+  color: var(--v-ink);
+  background: var(--v-paper);
+  width: min(94vw, 548px);
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  margin: auto;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 15px 70px #171d1130;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.visit-dialog::backdrop {
+  background: #10170985;
+  backdrop-filter: blur(7px);
+}
+.visit-dialog * { box-sizing: border-box; }
+.visit-box { padding: 19px clamp(22px, 3.2vw, 40px) 25px; }
+.visit-dialog button, .visit-dialog a {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: color .22s, background-color .22s, opacity .22s;
+}
+.visit-dialog svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.45;
+}
+.visit-dialog button:disabled { opacity: .31; cursor: default; }
+.visit-dialog :is(a,button):focus-visible {
+  outline: 2px solid #948852;
+  outline-offset: -2px;
+}
+.visit-dialog .visit-tools,
+.visit-dialog .visit-tools button,
+.visit-dialog .visit-options button,
+.visit-dialog .visit-month,
+.visit-dialog .visit-month button,
+.visit-dialog .visit-action,
+.visit-dialog .visit-time-title,
+.visit-dialog .visit-result div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.visit-tools > span { font-size: 12px; letter-spacing: .22em; font-weight: 650; }
+.visit-tools .visit-back { gap: 5px; font-size: 13px; padding-block: 10px; }
+.visit-tools .visit-back svg { width: 15px; }
+.visit-dialog .visit-tools .visit-close, .visit-dialog .visit-month button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  justify-content: center;
+}
+.visit-dialog .visit-close { border: 1px solid var(--v-line); }
+.visit-back svg, .visit-month button:first-child svg { transform: rotate(180deg); }
+#visit-heading {
+  text-align: left;
+  margin: 9px 0 0;
+  color: var(--v-ink);
+  font: 500 clamp(36px, 5vw, 50px)/1.07 var(--serif, 'Cormorant Garamond', Georgia, serif);
+  letter-spacing: -.04em;
+  outline: 0;
+}
+.visit-modes, .visit-week, .visit-days, .visit-times { display: grid; }
+.visit-modes { grid-template-columns: repeat(2, 1fr); margin: 22px 0 3px; }
+.visit-modes button {
+  color: var(--v-soft);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--v-line);
+}
+.visit-modes button[aria-pressed=true] {
+  color: var(--v-ink);
+  box-shadow: inset 0 -2px var(--v-ink);
+}
+.visit-options {
+  max-height: min(480px, 48vh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.visit-options button {
+  width: 100%;
+  gap: 10px;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--v-line);
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+}
+.visit-options small {
+  display: block;
+  margin-top: 3px;
+  color: var(--v-soft);
+  font-size: 13px;
+  font-weight: 450;
+}
+.visit-options svg { margin-right: 4px; transition: transform .3s; }
+.visit-dialog .visit-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: var(--v-soft);
+}
+.visit-summary {
+  margin: 8px 0 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--v-line);
+  color: var(--v-soft);
+  font-size: 14px;
+}
+.visit-month { font-weight: 650; }
+.visit-month span::first-letter, .visit-time-title span::first-letter, .visit-result dd::first-letter { text-transform: uppercase; }
+.visit-month svg { width: 18px; }
+.visit-week, .visit-days {
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.visit-week {
+  margin: 4px 0;
+  color: var(--v-soft);
+  font-size: 12px;
+}
+.visit-days button {
+  height: clamp(32px, 4.8vh, 39px);
+  border-radius: 50px;
+}
+.visit-time-title { margin: 16px 0 10px; font-weight: 650; }
+.visit-time-title small { font-size: 12px; font-weight: 450; color: var(--v-soft); }
+.visit-times { grid-template-columns: repeat(4,1fr); gap: 7px; }
+.visit-times button {
+  border-radius: 50px;
+  height: 36px;
+  border: 1px solid var(--v-line);
+  font-size: 13px;
+}
+.visit-dialog .visit-action, .visit-dialog :is(.visit-days,.visit-times) [aria-pressed=true] {
+  background: var(--v-ink);
+  color: var(--v-paper);
+}
+.visit-dialog .visit-action {
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 60px;
+}
+.visit-dialog .visit-action:disabled { opacity: .56; }
+.visit-result { margin: 26px 0 18px; }
+.visit-result div {
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--v-line);
+}
+.visit-result dt { color: var(--v-soft); }
+.visit-result dd { margin: 0; text-align: right; font-weight: 600; }
+.visit-dialog .visit-warning {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--v-soft);
+}
+.visit-dialog .visit-done {
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 10px 0;
+}
+@media (hover: hover) {
+  .visit-dialog .visit-options button:hover, .visit-dialog .visit-close:hover,
+  .visit-dialog .visit-month button:enabled:hover,
+  .visit-dialog :is(.visit-days,.visit-times) button:enabled[aria-pressed=false]:hover {
+    background: var(--v-hover);
+  }
+  .visit-options button:hover svg { transform: translateX(4px); }
+  .visit-dialog .visit-action:not(:disabled):hover { background: #475238; }
+}
+@media (max-width: 420px), (max-height: 745px) {
+  .visit-box { padding: 13px 17px 17px; }
+  .visit-dialog .visit-tools .visit-close, .visit-dialog .visit-month button { width: 34px; height: 34px; }
+  #visit-heading { font-size: 35px; margin-top: 6px; }
+  .visit-summary { padding-bottom: 9px; margin: 5px 0 7px; font-size: 13px; }
+  .visit-time-title { margin-top: 11px; }
+  .visit-dialog .visit-action { padding: 13px; margin-top: 16px; }
+  .visit-result { font-size: 14px; }
+  .visit-dialog .visit-note { margin-top: 11px; }
+}
+@media (max-width: 360px) {
+  .visit-times { gap: 4px; }
+  .visit-dialog .visit-action { gap: 7px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visit-dialog[open] { animation: visit-open .28s ease-out; }
+  @keyframes visit-open { from { opacity: 0; transform: translateY(14px); } }
+}
